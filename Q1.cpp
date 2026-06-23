@@ -5,20 +5,31 @@ using namespace std;
 int main()
 {
     vector<int> arr = {1, 5, 1, 3, 4, 6, 7, 6, 8, 9, 0, 9};
+    vector<int> result;
 
     for (int i = 0; i < arr.size(); i++)
     {
-        for (int j = i + 1; j < arr.size(); j++)
+        bool found = false;
+
+        for (int j = 0; j < result.size(); j++)
         {
-            if (arr[i] == arr[j])
+            if (arr[i] == result[j])
             {
-                arr.erase(arr.begin() + j);
-                j--;
+                found = true;
+                break;
             }
         }
-        cout << arr[i] << " ";
+
+        if (!found)
+        {
+            result.push_back(arr[i]);
+        }
     }
 
-    cout << endl;
+    for (int i = 0; i < result.size(); i++)
+    {
+        cout << result[i] << " ";
+    }
+
     return 0;
 }
